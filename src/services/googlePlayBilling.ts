@@ -60,7 +60,7 @@ export type PurchaseUpdateListener = (
 class GooglePlayBillingService {
   private listeners: Set<PurchaseUpdateListener> = new Set();
   private initialized: boolean = false;
-  private readonly packageName: string = 'com.lumi.kids';
+  private readonly packageName: string = 'com.lumitechs.lumi';
 
   public readonly SKUS = {
     monthly: 'com.lumi.kids.subscription.monthly',

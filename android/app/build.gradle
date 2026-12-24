@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace 'com.lumi.kids'
+    namespace 'com.lumitechs.lumi'
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.lumi.kids"
+        applicationId "com.lumitechs.lumi"
         minSdk 24
         targetSdk 34
         versionCode 4
