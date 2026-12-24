@@ -37,7 +37,6 @@ import { SubscriptionProvider, useSubscription } from './context/SubscriptionCon
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { notificationService } from './services/notifications';
 import { analyticsService } from './services/analytics';
-import { cacheManager } from './utils/cacheManager';
 import { soundManager } from './utils/audio';
 import { CertificateData } from './services/rewards';
 
@@ -57,11 +56,11 @@ function AppContent() {
   });
   const [isParentalGateFromLockOpen, setIsParentalGateFromLockOpen] = useState(false);
 
-  const { t, language } = useLanguage();
+  const { t, direction } = useLanguage();
   const { isSubscribed } = useSubscription();
   const { progress } = useAuth();
 
-  // Track screen views in Firebase Analytics & stop previous screen voice on navigation
+  // Track screen views & stop previous screen voice on navigation
   useEffect(() => {
     analyticsService.trackScreenView(activeTab);
     soundManager.stopSpeech();
@@ -83,12 +82,26 @@ function AppContent() {
     setLockedModal({ isOpen: true, title });
   };
 
+  const handleNavigate = (tab: AppNavTab) => {
+    if (tab === 'sentences') {
+      setActiveTab('words');
+      setWordsSubTab('sentences');
+    } else {
+      setActiveTab(tab);
+      if (tab === 'words') setWordsSubTab('words');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-amber-50/20 text-slate-900 selection:bg-amber-200">
-      {/* Top Bar Navigation with i18n & Store Compliance */}
+    <div
+      dir={direction}
+      className="min-h-screen w-full flex flex-col bg-amber-50/25 text-slate-900 selection:bg-amber-200 overflow-x-clip"
+    >
+      {/* Top Bar Navigation */}
       <HeaderNav
         activeTab={activeTab}
-        setActiveTab={setActiveTab}
+        setActiveTab={handleNavigate}
         currentAvatar={currentAvatar}
         childName={childName}
         onOpenAuth={() => setIsAuthModalOpen(true)}
@@ -97,23 +110,21 @@ function AppContent() {
         unreadCount={unreadCount}
       />
 
-      {/* Main Content Area - Responsive, Safe-Area aware for iOS/Android */}
-      <main className="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-4 space-y-4">
+      {/* Full-Width Responsive Content Area (zero wasted side whitespace) */}
+      <main className="flex-1 w-full px-3 sm:px-5 lg:px-8 py-4 space-y-4">
         {/* Welcome Home Screen */}
         {activeTab === 'home' && (
           <HomeScreen
-            onNavigate={(tab) => {
-              if (tab === 'sentences') {
-                setActiveTab('words');
-                setWordsSubTab('sentences');
-              } else {
-                setActiveTab(tab);
-                if (tab === 'words') setWordsSubTab('words');
-              }
-            }}
+            onNavigate={handleNavigate}
+            onOpenPlans={() => setIsParentalGateFromLockOpen(true)}
+            onOpenRewards={() => setIsRewardsModalOpen(true)}
+            onOpenCertificate={(c) => setSelectedCertificate(c)}
+            onOpenNotifications={() => setIsNotificationModalOpen(true)}
+            onOpenAuth={() => setIsAuthModalOpen(true)}
             speechRate={speechRate}
             currentAvatar={currentAvatar}
             childName={childName}
+            unreadCount={unreadCount}
           />
         )}
 
@@ -126,13 +137,13 @@ function AppContent() {
             onSaveAvatar={(avatar, name) => {
               setCurrentAvatar(avatar);
               setChildName(name);
-              setActiveTab('home');
+              handleNavigate('home');
             }}
-            onBack={() => setActiveTab('home')}
+            onBack={() => handleNavigate('home')}
           />
         )}
 
-        {/* Realistic Short Stories Module with Interactive Object Naming */}
+        {/* Realistic Short Stories Module (Educational content stays Arabic) */}
         {activeTab === 'stories' && (
           <StoriesModule
             speechRate={speechRate}
@@ -140,13 +151,14 @@ function AppContent() {
           />
         )}
 
-        {/* Words and Sentences Module */}
+        {/* Words and Sentences Module (Educational content stays Arabic) */}
         {activeTab === 'words' && (
-          <div className="space-y-3">
-            <div className="flex items-center justify-center gap-2">
+          <div className="space-y-3 w-full">
+            <div className="flex items-center justify-center gap-2 flex-wrap">
               <button
+                type="button"
                 onClick={() => setWordsSubTab('words')}
-                className={`px-5 py-2 rounded-xl font-black text-sm cursor-pointer transition-all border ${
+                className={`min-h-[42px] px-5 py-2 rounded-xl font-black text-sm cursor-pointer transition-colors border ${
                   wordsSubTab === 'words'
                     ? 'bg-amber-500 text-white border-amber-600 shadow-2xs'
                     : 'bg-white text-amber-950 border-amber-200 hover:bg-amber-50'
@@ -156,8 +168,9 @@ function AppContent() {
               </button>
 
               <button
+                type="button"
                 onClick={() => setWordsSubTab('sentences')}
-                className={`px-5 py-2 rounded-xl font-black text-sm cursor-pointer transition-all border ${
+                className={`min-h-[42px] px-5 py-2 rounded-xl font-black text-sm cursor-pointer transition-colors border ${
                   wordsSubTab === 'sentences'
                     ? 'bg-amber-500 text-white border-amber-600 shadow-2xs'
                     : 'bg-white text-amber-950 border-amber-200 hover:bg-amber-50'
@@ -185,7 +198,7 @@ function AppContent() {
           </div>
         )}
 
-        {/* الحروف الهجائية */}
+        {/* Arabic Alphabet Letters Module */}
         {activeTab === 'letters' && (
           <LettersModule
             letters={INITIAL_LETTERS}
@@ -203,7 +216,7 @@ function AppContent() {
           />
         )}
 
-        {/* Mathematics Module (Unified Single Container) */}
+        {/* Mathematics Module */}
         {activeTab === 'math' && (
           <MathModule
             mathProblems={INITIAL_MATH_PROBLEMS}
@@ -239,34 +252,34 @@ function AppContent() {
           <FocusModule speechRate={speechRate} />
         )}
 
-        {/* Subscription & Pricing Plans (Protected by Parental Gate) */}
+        {/* Subscription & Pricing Plans */}
         {activeTab === 'plans' && (
           <SubscriptionPlans
             speechRate={speechRate}
-            onBackToApp={() => setActiveTab('home')}
+            onBackToApp={() => handleNavigate('home')}
           />
         )}
 
-        {/* Child Safety & Privacy Policy Screen (Full Screen Independent View) */}
+        {/* Child Safety & Privacy Policy Screen */}
         {activeTab === 'privacy' && (
           <ParentPrivacyScreen
-            onBack={() => setActiveTab('home')}
+            onBack={() => handleNavigate('home')}
           />
         )}
 
-        {/* Admin CMS Dashboard & Cloud Publishing */}
+        {/* Admin CMS Dashboard */}
         {activeTab === 'admin' && (
           <AdminDashboard
-            onBack={() => setActiveTab('home')}
+            onBack={() => handleNavigate('home')}
           />
         )}
 
-        {/* Parent Portal Dashboard (Progress, Time Tracking, AI Recommendations & Multi-tracks) */}
+        {/* Parent Portal Dashboard */}
         {activeTab === 'parent' && (
           <ParentDashboard
-            onBack={() => setActiveTab('home')}
-            onOpenPlans={() => setActiveTab('plans')}
-            onOpenAdmin={() => setActiveTab('admin')}
+            onBack={() => handleNavigate('home')}
+            onOpenPlans={() => handleNavigate('plans')}
+            onOpenAdmin={() => handleNavigate('admin')}
             childName={childName}
             avatarUrl={currentAvatar.image}
             totalStars={progress.starsCount}
@@ -276,25 +289,21 @@ function AppContent() {
           />
         )}
 
-        {/* Google AdMob Child-Safe Banner (Free users only, auto-removed for subscribers) */}
+        {/* Google AdMob Child-Safe Banner */}
         <AdMobBanner onUpgradeClick={() => setIsParentalGateFromLockOpen(true)} />
       </main>
 
-      {/* Clean Calm Footer with Safe-Area insets */}
-      <footer className="mt-auto border-t border-amber-100 bg-white py-3 text-center text-xs text-slate-500 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
-        <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-1.5">
-          <p className="font-bold text-slate-700">
-            {t('footerRights')}
-          </p>
-          <span className="text-slate-400 text-[11px] font-medium">
-            {isSubscribed
-              ? (language === 'ar' ? '⭐ عُضْوِيَّةٌ مُمَيَّزَةٌ مُفَعَّلَةٌ • خَالٍ مِنَ الْإِعْلَانَاتِ' : '⭐ Premium Active • 100% Ad-Free')
-              : t('footerQuality')}
+      {/* Full-Width Clean Footer */}
+      <footer className="mt-auto w-full border-t border-amber-100 bg-white py-3 text-xs text-slate-500 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
+        <div className="w-full px-3 sm:px-5 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-center sm:text-start">
+          <p className="font-bold text-slate-700">{t('footerRights')}</p>
+          <span className="text-slate-500 text-[11px] font-medium">
+            {isSubscribed ? t('footerPremiumActive') : t('footerQuality')}
           </span>
         </div>
       </footer>
 
-      {/* User Accounts & Multi-Device Sync Modal */}
+      {/* User Accounts & Sync Modal */}
       <AuthModal
         isOpen={isAuthModalOpen}
         onClose={() => setIsAuthModalOpen(false)}
@@ -304,10 +313,10 @@ function AppContent() {
       <NotificationCenter
         isOpen={isNotificationModalOpen}
         onClose={() => setIsNotificationModalOpen(false)}
-        onNavigateToTab={(tab) => setActiveTab(tab as AppNavTab)}
+        onNavigateToTab={(tab) => handleNavigate(tab as AppNavTab)}
       />
 
-      {/* Child Rewards & Badges Gamification Modal */}
+      {/* Rewards & Badges Modal */}
       <RewardsAndBadgesModal
         isOpen={isRewardsModalOpen}
         onClose={() => setIsRewardsModalOpen(false)}
@@ -320,15 +329,14 @@ function AppContent() {
         }}
       />
 
-      {/* Printable Official Child Achievement Certificate Modal */}
+      {/* Achievement Certificate Modal */}
       <CertificateModal
         isOpen={!!selectedCertificate}
         onClose={() => setSelectedCertificate(null)}
         certificate={selectedCertificate}
       />
 
-
-      {/* Locked Content Modal for Children */}
+      {/* Locked Content Modal */}
       <LockedContentModal
         isOpen={lockedModal.isOpen}
         contentTitle={lockedModal.title}
@@ -339,12 +347,12 @@ function AppContent() {
         }}
       />
 
-      {/* Parental Gate Modal Triggered when parent attempts to unlock subscription */}
+      {/* Parental Gate Modal */}
       <ParentalGateModal
         isOpen={isParentalGateFromLockOpen}
         onSuccess={() => {
           setIsParentalGateFromLockOpen(false);
-          setActiveTab('plans');
+          handleNavigate('plans');
         }}
         onClose={() => setIsParentalGateFromLockOpen(false)}
       />
@@ -365,5 +373,3 @@ export default function App() {
     </ErrorBoundary>
   );
 }
-
-

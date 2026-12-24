@@ -1,9 +1,49 @@
 @import "tailwindcss";
 
 @layer base {
+  html,
   body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: clip;
     font-family: 'Cairo', 'Noto Naskh Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Smooth scrolling without jank on Android WebView */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Hide scrollbars cleanly on horizontal touch carousels */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 /* Standard schoolbook print font for Arabic with Tashkeel */
@@ -23,14 +63,13 @@
   overflow: visible;
 }
 
-
 /* Soft floating animation for friendly mascot */
 @keyframes softFloat {
   0%, 100% {
     transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: translateY(-8px) rotate(2deg);
+    transform: translateY(-6px) rotate(1.5deg);
   }
 }
 
@@ -39,19 +78,21 @@
     transform: rotate(0deg);
   }
   25% {
-    transform: rotate(-5deg);
+    transform: rotate(-4deg);
   }
   75% {
-    transform: rotate(5deg);
+    transform: rotate(4deg);
   }
 }
 
 .animate-soft-float {
   animation: softFloat 3s ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-gentle-wiggle {
   animation: gentleWiggle 2s ease-in-out infinite;
+  will-change: transform;
 }
 
 /* Bouncing and animated Tashkeel (harakat) for cognitive focus */
@@ -78,7 +119,6 @@
   }
 }
 
-/* Directional Tashkeel Animations: Fatha/Damma move UP, Kasra moves DOWN */
 @keyframes harakaBounceUp {
   0%, 100% {
     transform: translateY(0) scale(1);
@@ -160,4 +200,3 @@
   animation: harakaPulseGlowDown 0.85s ease-in-out infinite;
   transform-origin: center top;
 }
-

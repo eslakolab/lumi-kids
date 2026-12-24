@@ -26,7 +26,8 @@ interface SubscriptionPlansProps {
 }
 
 export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ speechRate, onBackToApp }) => {
-  const { language, direction } = useLanguage();
+  const { language, direction, t } = useLanguage();
+  const audioLang = language === 'ar' ? 'ar' : 'en';
   const {
     isSubscribed,
     activePlan,
@@ -73,10 +74,10 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ speechRate
         spread: 80,
         origin: { y: 0.55 },
       });
-      soundManager.speak(result.message, language, speechRate);
+      soundManager.speak(result.message, audioLang, speechRate);
     } else {
       setNotification({ type: 'error', message: result.message });
-      soundManager.speak(result.message, language, speechRate);
+      soundManager.speak(result.message, audioLang, speechRate);
     }
 
     setTimeout(() => {
@@ -96,10 +97,10 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ speechRate
         spread: 60,
         origin: { y: 0.6 },
       });
-      soundManager.speak(result.message, language, speechRate);
+      soundManager.speak(result.message, audioLang, speechRate);
     } else {
       setNotification({ type: 'error', message: result.message });
-      soundManager.speak(result.message, language, speechRate);
+      soundManager.speak(result.message, audioLang, speechRate);
     }
 
     setTimeout(() => {
@@ -113,7 +114,7 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ speechRate
     platform === 'android' ? STORE_SKUS.android.annual : STORE_SKUS.ios.annual;
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto py-3 animate-fadeIn">
+    <div className="space-y-6 w-full py-3">
       {/* Top Header */}
       <div className="text-center space-y-2">
         {/* Active Store Identifier Banner */}
@@ -121,32 +122,26 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ speechRate
           <Smartphone className="w-3.5 h-3.5 text-amber-400" />
           <span>
             {platform === 'android'
-              ? 'متجر Google Play Billing (Android)'
+              ? 'Google Play Billing (Android)'
               : platform === 'ios'
-              ? 'متجر Apple In-App Purchases (iOS)'
-              : 'متجر لومي السحابي (Web & PWA)'}
+              ? 'Apple In-App Purchases (iOS)'
+              : 'Lumi Cloud Store (Web & PWA)'}
           </span>
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
         </div>
 
         <h1 className="text-2xl md:text-4xl font-black text-amber-950">
-          {language === 'ar' ? 'خِطَطُ الِاشْتِرَاكِ وَفَتْحُ الْمُحْتَوَى' : 'Subscription Plans & Full Access'}
+          {t('plansTitle')}
         </h1>
 
-        <p className="text-xs md:text-sm text-slate-600 font-bold max-w-xl mx-auto leading-relaxed">
-          {language === 'ar'
-            ? 'تطبيق لومي مجاني للتنزيل مع أول ١٠ دروس مجاناً. اشترك لفتح كافة الدروس المتقدمة والقصص بدون إعلانات.'
-            : 'Lumi is free to download with Level 1 lessons free forever. Subscribe to unlock all lessons ad-free.'}
+        <p className="text-xs md:text-sm text-slate-600 font-bold max-w-2xl mx-auto leading-relaxed">
+          {t('plansSubtitle')}
         </p>
 
         {/* Parental Protection Pill */}
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-900 text-xs font-bold border border-amber-200">
           <Lock className="w-3.5 h-3.5 text-amber-600" />
-          <span>
-            {language === 'ar'
-              ? 'مَحْمِيٌّ بِبَوَّابَةِ الْوَالِدَيْنِ • آمِنٌ 100% لِلْأَطْفَالِ'
-              : 'Protected by Parental Gate • 100% COPPA Safe'}
-          </span>
+          <span>{t('plansProtectedBadge')}</span>
         </div>
       </div>
 
@@ -161,12 +156,10 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ speechRate
               <div>
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-black text-white mb-1">
                   <Sparkles className="w-3 h-3 text-amber-300" />
-                  <span>{language === 'ar' ? 'اشْتِرَاكٌ مُمَيَّزٌ فَعَّالٌ' : 'Active Premium Subscription'}</span>
+                  <span>{t('plansActiveBadge')}</span>
                 </div>
                 <h3 className="text-lg md:text-xl font-black">
-                  {activePlan === 'annual'
-                    ? (language === 'ar' ? 'الِاشْتِرَاكُ السَّنَوِيُّ (الْخِطَّةُ الْعَائِلِيَّةُ)' : 'Annual Family Pass')
-                    : (language === 'ar' ? 'الِاشْتِرَاكُ الشَّهْرِيُّ' : 'Monthly Premium')}
+                  {activePlan === 'annual' ? t('plansAnnualTitle') : t('plansMonthlyTitle')}
                 </h3>
                 <p className="text-xs text-emerald-100 font-medium">
                   {language === 'ar'
@@ -180,7 +173,7 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ speechRate
               onClick={() => setShowCancelConfirm(!showCancelConfirm)}
               className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 text-white text-xs font-bold cursor-pointer transition-colors whitespace-nowrap"
             >
-              {language === 'ar' ? 'إِدَارَةُ الِاشْتِرَاكِ / إِلْغَاء' : 'Manage / Cancel'}
+              {t('plansManageCancelBtn')}
             </button>
           </div>
 
@@ -244,7 +237,7 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ speechRate
               {language === 'ar' ? 'الْبِدَايَةُ الْمَجَّانِيَّةُ' : 'Free Starter'}
             </div>
             <h3 className="text-xl font-black text-slate-900 mb-1">
-              {language === 'ar' ? 'الْمُسْتَوَى الأَوَّلُ' : 'Level 1 Free'}
+              {t('plansFreeTitle')}
             </h3>
             <p className="text-xs text-slate-500 font-bold mb-4">
               {language === 'ar' ? 'تَجْرِبَةُ التَّطْبِيقِ مَجَّانًا دَائِمًا' : 'Explore with free starter lessons'}
@@ -291,7 +284,7 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ speechRate
               {language === 'ar' ? 'مُرُونَةٌ شَهْرِيَّةٌ' : 'Monthly Flexibility'}
             </div>
             <h3 className="text-xl font-black text-slate-900 mb-1">
-              {language === 'ar' ? 'الِاشْتِرَاكُ الشَّهْرِيُّ' : 'Monthly Premium'}
+              {t('plansMonthlyTitle')}
             </h3>
             <p className="text-xs text-slate-500 font-bold mb-4">
               {language === 'ar' ? 'فَتْحُ كَافَّةِ الدُّرُوسِ مَعَ إِمْكَانِيَّةِ الإِلْغَاءِ' : 'Cancel anytime in store'}
@@ -340,23 +333,23 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ speechRate
             }`}
           >
             {isSubscribed && activePlan === 'monthly'
-              ? (language === 'ar' ? '✓ اشْتِرَاكُكَ الْحَالِيُّ' : '✓ Current Plan')
-              : (language === 'ar' ? 'اشْتَرِكْ شَهْرِيًّا ($9.99)' : 'Subscribe Monthly ($9.99)')}
+              ? `✓ ${t('plansCurrentPlan')}`
+              : `${t('plansSubscribeMonthly')} ($9.99)`}
           </button>
         </div>
 
         {/* Tier 3: Annual Subscription (Best Value) */}
         <div className="bg-white rounded-3xl p-6 border-3 border-amber-500 shadow-md flex flex-col justify-between relative ring-2 ring-amber-300">
           <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-amber-500 text-white font-black text-xs px-4 py-1 rounded-full shadow-sm whitespace-nowrap">
-            {language === 'ar' ? 'تَوْفِيرٌ 50% • الأَفْضَلُ قِيمَةً ⭐' : 'Save 50% • Best Family Value ⭐'}
+            {t('plansBestValue')}
           </div>
 
           <div>
             <div className="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black mb-3 mt-1">
-              {language === 'ar' ? 'الْخِطَّةُ السَّنَوِيَّةُ الْعَائِلِيَّةُ' : 'Annual Family Pass'}
+              {t('plansAnnualTitle')}
             </div>
             <h3 className="text-xl font-black text-slate-900 mb-1">
-              {language === 'ar' ? 'الِاشْتِرَاكُ السَّنَوِيُّ' : 'Annual Pass'}
+              {t('plansAnnualTitle')}
             </h3>
             <p className="text-xs text-slate-500 font-bold mb-4">
               {language === 'ar' ? 'أَقَلُّ مِنْ 5$ شَهْرِيًّا مَعَ كَافَّةِ الْمُمَيِّزَاتِ' : 'Under $5/mo with all perks'}
@@ -405,8 +398,8 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ speechRate
             }`}
           >
             {isSubscribed && activePlan === 'annual'
-              ? (language === 'ar' ? '✓ اشْتِرَاكُكَ الْحَالِيُّ' : '✓ Current Plan')
-              : (language === 'ar' ? 'اشْتَرِكْ وَوَفِّرْ 50% ($59.99)' : 'Subscribe & Save 50% ($59.99)')}
+              ? `✓ ${t('plansCurrentPlan')}`
+              : `${t('plansSubscribeAnnual')} ($59.99)`}
           </button>
         </div>
       </div>
@@ -419,9 +412,7 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ speechRate
           </div>
           <div>
             <h4 className="font-black text-slate-900 text-sm md:text-base">
-              {language === 'ar'
-                ? 'شُرُوطُ الِاشْتِرَاكِ، التَّجْدِيدُ التِّلْقَائِيُّ، وَطَرِيقَةُ الإِلْغَاءِ (Google Play Terms)'
-                : 'Subscription Terms, Auto-Renewal & Cancellation Guide'}
+              {t('plansTermsTitle')}
             </h4>
             <p className="text-[11px] text-slate-600 font-bold">
               {language === 'ar'
@@ -486,8 +477,8 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ speechRate
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-black transition-all active:scale-95 shadow-2xs cursor-pointer"
           >
-            <span>{language === 'ar' ? 'إِدَارَةُ اشْتِرَاكَاتِ Google Play' : 'Manage Google Play Subscriptions'}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <span>{t('navManagePlans')}</span>
+            {direction === 'rtl' ? <ArrowLeft className="w-3.5 h-3.5" /> : <ArrowRight className="w-3.5 h-3.5" />}
           </a>
         </div>
       </div>
@@ -500,12 +491,10 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ speechRate
           </div>
           <div>
             <h4 className="font-black text-slate-900 text-xs md:text-sm">
-              {language === 'ar' ? 'اسْتِعَادَةُ الْمُشْتَرَيَاتِ (Restore Purchases)' : 'Restore Purchases'}
+              {t('plansRestoreTitle')}
             </h4>
             <p className="text-[11px] text-slate-500 font-bold mt-0.5">
-              {language === 'ar'
-                ? 'هَلْ غَيَّرْتَ هَاتِفَكَ أَوْ أَعَدْتَ تَثْبِيتَ التَّطْبِيقِ؟ اضْغَطْ لِاسْتِعَادَةِ اشْتِرَاكِكَ السَّابِقِ تِلْقَائِيًّا.'
-                : 'Changed devices or reinstalled? Restore your active subscription anytime.'}
+              {t('plansRestoreDesc')}
             </p>
           </div>
         </div>
@@ -516,7 +505,7 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ speechRate
           className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95 shadow-2xs shrink-0"
         >
           <RotateCcw className="w-3.5 h-3.5 text-slate-600" />
-          <span>{language === 'ar' ? 'اسْتِعَادَةُ الْمُشْتَرَيَاتِ' : 'Restore Purchases'}</span>
+          <span>{t('plansRestoreBtn')}</span>
         </button>
       </div>
 
@@ -555,7 +544,7 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({ speechRate
             onClick={onBackToApp}
             className="flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-xl font-bold text-xs md:text-sm cursor-pointer shadow-2xs"
           >
-            <span>{language === 'ar' ? 'الْعَوْدَةُ لِلتَّعْلِيمِ' : 'Back to Learning'}</span>
+            <span>{t('plansBackToLearning')}</span>
             {direction === 'rtl' ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
           </button>
         )}

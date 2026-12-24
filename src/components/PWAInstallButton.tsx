@@ -8,15 +8,15 @@ export const PWAInstallButton: React.FC<{ variant?: 'header' | 'banner' }> = ({
 }) => {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
 
   // If already running inside installed standalone PWA / TWA wrapper, suppress button
   if (isInstalled) {
     return null;
   }
 
-  const label = language === 'ar' ? 'تَثْبِيتُ التَّطْبِيقِ' : 'Install App';
-  const iosLabel = language === 'ar' ? 'تَثْبِيتٌ عَلَى هَاتِفِكَ' : 'Install on Phone';
+  const label = t('installAppBtn');
+  const iosLabel = t('installAppPhoneBtn');
 
   // Chromium / Android / Desktop flow
   if (isInstallable) {
@@ -71,7 +71,8 @@ export const PWAInstallButton: React.FC<{ variant?: 'header' | 'banner' }> = ({
             <div className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl border-4 border-amber-300 text-center relative animate-fadeIn">
               <button
                 onClick={() => setShowIOSGuide(false)}
-                className="absolute top-4 left-4 p-1.5 rounded-full text-slate-400 hover:text-slate-600"
+                className="absolute top-4 end-4 p-1.5 rounded-full text-slate-400 hover:text-slate-600 cursor-pointer"
+                aria-label={t('close')}
               >
                 <X className="w-5 h-5" />
               </button>

@@ -14,7 +14,7 @@ export const ParentalGateModal: React.FC<ParentalGateModalProps> = ({
   onSuccess,
   onClose,
 }) => {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   const [num1, setNum1] = useState(7);
   const [num2, setNum2] = useState(8);
   const [operator, setOperator] = useState<'×' | '+'>('×');
@@ -70,7 +70,7 @@ export const ParentalGateModal: React.FC<ParentalGateModalProps> = ({
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-4 left-4 p-2 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+          className="absolute top-4 end-4 p-2 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
           aria-label={t('close')}
         >
           <X className="w-5 h-5" />
@@ -115,7 +115,7 @@ export const ParentalGateModal: React.FC<ParentalGateModalProps> = ({
                 setAnswerInput(e.target.value);
                 setHasError(false);
               }}
-              placeholder={language === 'ar' ? 'اكتب الناتج هنا...' : 'Type answer here...'}
+              placeholder={t('parentalGatePlaceholder')}
               className="w-full text-center text-2xl font-bold py-3 px-4 rounded-xl border-2 border-amber-300 focus:outline-hidden focus:border-amber-500 focus:ring-2 focus:ring-amber-200 bg-amber-50/30 text-slate-900"
             />
             {hasError && (

@@ -16,6 +16,7 @@ import {
   AppNotification,
   NotificationSettings,
 } from '../services/notifications';
+import { useLanguage } from '../context/LanguageContext';
 
 interface NotificationCenterProps {
   isOpen: boolean;
@@ -28,6 +29,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
   onClose,
   onNavigateToTab,
 }) => {
+  const { t, language } = useLanguage();
   const [notifications, setNotifications] = useState<AppNotification[]>(() =>
     notificationService.getNotifications()
   );
@@ -63,46 +65,45 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
   const getCategoryBadge = (cat: AppNotification['category']) => {
     switch (cat) {
       case 'new_lesson':
-        return { label: 'دَرْسٌ جَدِيدٌ', color: 'bg-emerald-100 text-emerald-800 border-emerald-200' };
+        return { label: t('notifCatNewLesson'), color: 'bg-emerald-100 text-emerald-800 border-emerald-200' };
       case 'learning_reminder':
-        return { label: 'تَذْكِيرٌ يَوْمِيٌّ', color: 'bg-purple-100 text-purple-800 border-purple-200' };
+        return { label: t('notifCatReminder'), color: 'bg-purple-100 text-purple-800 border-purple-200' };
       case 'promo_offer':
-        return { label: 'عَرْضٌ خَاصٌّ', color: 'bg-amber-100 text-amber-900 border-amber-200' };
+        return { label: t('notifCatOffer'), color: 'bg-amber-100 text-amber-900 border-amber-200' };
       case 'welcome':
       default:
-        return { label: 'تَرْحِيبٌ', color: 'bg-blue-100 text-blue-800 border-blue-200' };
+        return { label: t('notifCatWelcome'), color: 'bg-blue-100 text-blue-800 border-blue-200' };
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-xs text-right">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-xs text-start">
       <div className="bg-white rounded-3xl max-w-lg w-full shadow-2xl border-2 border-amber-200 overflow-hidden flex flex-col max-h-[85vh]">
         {/* Header */}
-        <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 p-4 text-white flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-white">
+        <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 p-4 text-white flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-white shrink-0">
               <Bell className="w-5 h-5" />
             </div>
-            <div>
-              <h3 className="text-lg font-black">مَرْكَزُ التَّنْبِيهَاتِ وَالْإِشْعَارَاتِ</h3>
-              <p className="text-xs text-amber-100">
-                مُتَابَعَةُ الدُّرُوسِ الْجَدِيدَةِ وَتَذْكِيرَاتِ التَّعَلُّمِ
-              </p>
+            <div className="min-w-0">
+              <h3 className="text-lg font-black truncate">{t('notifTitle')}</h3>
+              <p className="text-xs text-amber-100 truncate">{t('notifSubtitle')}</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               onClick={() => setActiveView(activeView === 'inbox' ? 'settings' : 'inbox')}
               className={`p-2 rounded-xl transition-colors cursor-pointer ${
                 activeView === 'settings' ? 'bg-white text-amber-900' : 'bg-white/20 hover:bg-white/30 text-white'
               }`}
-              title="إعدادات الإشعارات"
+              title={t('notifSettingsTitle')}
             >
               <Settings className="w-4 h-4" />
             </button>
             <button
               onClick={onClose}
+              aria-label={t('close')}
               className="p-2 rounded-xl bg-white/20 hover:bg-white/30 text-white cursor-pointer transition-colors"
             >
               <X className="w-4 h-4" />
@@ -113,15 +114,15 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
         {/* System Permission Prompt Bar */}
         {!hasWebPermission && typeof window !== 'undefined' && 'Notification' in window && (
           <div className="bg-amber-50 border-b border-amber-200 p-3 flex items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-2 text-amber-950 font-bold">
+            <div className="flex items-center gap-2 text-amber-950 font-bold min-w-0">
               <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
-              <span>فَعِّلْ إِشْعَارَاتِ الْجِهَازِ لِتَصِلَكَ تَنْبِيهَاتُ الدُّرُوسِ فَوْرًا!</span>
+              <span className="truncate">{t('notifEnablePrompt')}</span>
             </div>
             <button
               onClick={handleRequestPermission}
-              className="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-lg cursor-pointer shrink-0 text-xs shadow-2xs"
+              className="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-lg cursor-pointer shrink-0 text-xs shadow-2xs"
             >
-              تَفْعِيل
+              {t('notifEnableBtn')}
             </button>
           </div>
         )}
@@ -130,23 +131,23 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
         {activeView === 'inbox' ? (
           <div className="flex-1 overflow-y-auto p-4 space-y-3">
             {/* Action Bar */}
-            <div className="flex items-center justify-between text-xs pb-1 border-b border-slate-100">
-              <span className="font-bold text-slate-500">
-                إِجْمَالِيُّ الرَّسَائِلِ: {notifications.length}
+            <div className="flex items-center justify-between gap-2 text-xs pb-1 border-b border-slate-100 flex-wrap">
+              <span className="font-bold text-slate-500 tabular-nums">
+                {t('notifTotalLabel')}: {notifications.length}
               </span>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => notificationService.markAllAsRead()}
                   className="text-amber-700 hover:underline font-bold cursor-pointer"
                 >
-                  تَحْدِيدُ الْكُلِّ كَمَقْرُوءٍ
+                  {t('notifMarkAllRead')}
                 </button>
-                <span className="text-slate-300">•</span>
+                <span className="text-slate-300">·</span>
                 <button
                   onClick={() => notificationService.clearAll()}
                   className="text-rose-600 hover:underline font-bold cursor-pointer"
                 >
-                  مَسْحُ الْكُلِّ
+                  {t('notifClearAll')}
                 </button>
               </div>
             </div>
@@ -154,8 +155,8 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
             {notifications.length === 0 ? (
               <div className="py-12 text-center text-slate-400">
                 <Bell className="w-12 h-12 mx-auto mb-2 text-slate-300 opacity-60" />
-                <p className="font-bold text-sm">صُنْدُوقُ الْإِشْعَارَاتِ فَارِغٌ حَالِيًّا</p>
-                <p className="text-xs text-slate-400 mt-1">سَتَصِلُكَ هُنَا تَنْبِيهَاتُ الدُّرُوسِ وَالْأَلْعَابِ الْجَدِيدَةِ</p>
+                <p className="font-bold text-sm">{t('notifEmptyTitle')}</p>
+                <p className="text-xs text-slate-400 mt-1">{t('notifEmptySubtitle')}</p>
               </div>
             ) : (
               notifications.map((notif) => {
@@ -189,13 +190,13 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-600 leading-relaxed pr-6">{notif.body}</p>
+                    <p className="text-xs text-slate-600 leading-relaxed ps-6">{notif.body}</p>
 
-                    <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 pr-6 text-[10px] text-slate-400">
-                      <span>{new Date(notif.timestamp).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}</span>
+                    <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 ps-6 text-[10px] text-slate-400">
+                      <span>{new Date(notif.timestamp).toLocaleTimeString(language, { hour: '2-digit', minute: '2-digit' })}</span>
                       {!notif.isRead && (
                         <span className="text-amber-700 font-bold bg-amber-100 px-2 py-0.5 rounded-md">
-                          غَيْرُ مَقْرُوءٍ
+                          {t('notifUnread')}
                         </span>
                       )}
                     </div>
@@ -208,7 +209,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
           /* Settings View */
           <div className="flex-1 overflow-y-auto p-5 space-y-4">
             <h4 className="text-sm font-black text-amber-950 pb-2 border-b border-slate-100">
-              تَفْضِيلَاتُ الْإِشْعَارَاتِ وَالتَّنْبِيهَاتِ
+              {t('notifSettingsTitle')}
             </h4>
 
             <div className="space-y-3">
@@ -273,7 +274,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
                 onClick={() => setActiveView('inbox')}
                 className="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-black text-xs rounded-xl shadow-xs cursor-pointer"
               >
-                حِفْظٌ وَرُجُوعٌ لِلْإِشْعَارَاتِ
+                {t('notifSaveBackBtn')}
               </button>
             </div>
           </div>

@@ -43,7 +43,8 @@ export const AvatarSelectScreen: React.FC<AvatarSelectScreenProps> = ({
   onSaveAvatar,
   onBack,
 }) => {
-  const { language, direction } = useLanguage();
+  const { language, direction, t } = useLanguage();
+  const audioLang = language === 'ar' ? 'ar' : 'en';
   const [selectedAvatar, setSelectedAvatar] = useState<ChildAvatar>(currentAvatar);
   const [name, setName] = useState<string>(
     childName || (language === 'ar' ? 'الْبَطَلُ الصَّغِيرُ' : 'Little Hero')
@@ -55,13 +56,13 @@ export const AvatarSelectScreen: React.FC<AvatarSelectScreenProps> = ({
     setSelectedAvatar(avatar);
     soundManager.playPop();
     const phrase = language === 'ar' ? avatar.cheerPhrase : avatar.cheerPhraseEn;
-    soundManager.speak(phrase, language, speechRate);
+    soundManager.speak(phrase, audioLang, speechRate);
   };
 
   const handleHearCheer = () => {
     soundManager.playStarSparkle();
     const phrase = language === 'ar' ? selectedAvatar.cheerPhrase : selectedAvatar.cheerPhraseEn;
-    soundManager.speak(phrase, language, speechRate);
+    soundManager.speak(phrase, audioLang, speechRate);
   };
 
   const handleConfirm = () => {
@@ -79,7 +80,7 @@ export const AvatarSelectScreen: React.FC<AvatarSelectScreenProps> = ({
     const welcomeMsg =
       language === 'ar' ? `أَهْلًا بِكَ يَا ${finalName}!` : `Welcome ${finalName}!`;
 
-    soundManager.speakSequential([baseMsg, welcomeMsg], language, speechRate);
+    soundManager.speakSequential([baseMsg, welcomeMsg], audioLang, speechRate);
 
     confetti({
       particleCount: 50,
@@ -91,21 +92,21 @@ export const AvatarSelectScreen: React.FC<AvatarSelectScreenProps> = ({
   };
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto pb-10">
+    <div className="space-y-6 w-full pb-10">
       {/* Top Header Bar */}
-      <div className="bg-white rounded-3xl p-4 md:p-5 shadow-2xs border border-amber-200 flex items-center justify-between gap-3">
+      <div className="bg-white rounded-3xl p-4 md:p-5 shadow-2xs border border-amber-200 flex flex-wrap items-center justify-between gap-3">
         <button
           onClick={onBack}
           className="px-4 py-2 bg-slate-100 hover:bg-amber-100 text-slate-800 hover:text-amber-950 rounded-2xl font-black text-sm flex items-center gap-1.5 cursor-pointer transition-all active:scale-95"
         >
           {direction === 'rtl' ? <ArrowRight className="w-5 h-5" /> : <ArrowLeft className="w-5 h-5" />}
-          <span>{language === 'ar' ? 'الْعَوْدَةُ لِلرَّئِيسِيَّةِ' : 'Back to Home'}</span>
+          <span>{t('backToHome')}</span>
         </button>
 
         <div className="flex items-center gap-2">
           <Sparkles className="w-5 h-5 text-amber-500 animate-spin" />
           <h1 className="text-base md:text-xl font-black text-amber-950">
-            {language === 'ar' ? 'اخْتِيَارُ شَخْصِيَّتِكَ (الْأَفَاتَار)' : 'Choose Your Hero Avatar'}
+            {t('avatarTitle')}
           </h1>
         </div>
 
@@ -114,7 +115,7 @@ export const AvatarSelectScreen: React.FC<AvatarSelectScreenProps> = ({
           className="px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white rounded-2xl font-black text-sm flex items-center gap-2 cursor-pointer shadow-sm active:scale-95 transition-all"
         >
           <Check className="w-5 h-5" />
-          <span>{language === 'ar' ? 'حِفْظُ الشَّخْصِيَّةِ' : 'Save Avatar'}</span>
+          <span>{t('avatarSaveBtn')}</span>
         </button>
       </div>
 
@@ -131,16 +132,16 @@ export const AvatarSelectScreen: React.FC<AvatarSelectScreenProps> = ({
                 referrerPolicy="no-referrer"
               />
             </div>
-            <div className="absolute -bottom-2 -left-2 bg-amber-500 text-white p-2 rounded-full shadow-sm border-2 border-white">
+            <div className="absolute -bottom-2 -start-2 bg-amber-500 text-white p-2 rounded-full shadow-sm border-2 border-white">
               <Sparkles className="w-5 h-5" />
             </div>
           </div>
 
           {/* Details & Voice Cheer */}
-          <div className={`flex-1 ${direction === 'rtl' ? 'text-center md:text-right' : 'text-center md:text-left'} space-y-3`}>
+          <div className="flex-1 text-center md:text-start space-y-3">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black border shadow-2xs bg-white text-amber-900 border-amber-200">
               <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
-              <span>{language === 'ar' ? 'شَخْصِيَّتُكَ الْحَالِيَّةُ الْمُخْتَارَةُ' : 'Currently Selected Character'}</span>
+              <span>{t('avatarCurrentLabel')}</span>
             </div>
 
             <h2 className="text-2xl md:text-3xl font-black text-amber-950">
@@ -157,7 +158,7 @@ export const AvatarSelectScreen: React.FC<AvatarSelectScreenProps> = ({
                 className="px-4 py-2 bg-white hover:bg-amber-100 text-amber-950 font-black text-sm rounded-xl border border-amber-300 shadow-2xs flex items-center gap-2 cursor-pointer transition-all active:scale-95"
               >
                 <Volume2 className="w-4 h-4 text-amber-600 animate-pulse" />
-                <span>{language === 'ar' ? 'اسْتَمِعْ لِصَوْتِ التَّشْجِيعِ 🔊' : 'Listen to Voice Cheer 🔊'}</span>
+                <span>{t('avatarListenCheer')}</span>
               </button>
             </div>
           </div>
@@ -166,9 +167,7 @@ export const AvatarSelectScreen: React.FC<AvatarSelectScreenProps> = ({
         {/* Child Nickname Customizer */}
         <div className="mt-6 pt-6 border-t border-amber-200/80">
           <label className="block text-sm font-black text-amber-950 mb-2">
-            {language === 'ar'
-              ? 'مَاذَا تُحِبُّ أَنْ نُنَادِيَكَ يَا بَطَل؟ (لَقَبُكَ فِي لُومِي):'
-              : 'What would you like us to call you, Little Hero? (Your Lumi Nickname):'}
+            {t('avatarNicknameLabel')}
           </label>
 
           <div className="flex flex-col sm:flex-row gap-3 items-center">
@@ -176,7 +175,7 @@ export const AvatarSelectScreen: React.FC<AvatarSelectScreenProps> = ({
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder={language === 'ar' ? 'اكْتُبِ اسْمَكَ أَوْ لَقَبَكَ هُنَا...' : 'Type your name or nickname here...'}
+              placeholder={t('avatarNicknamePlaceholder')}
               className="w-full sm:max-w-xs px-4 py-2.5 rounded-xl border-2 border-amber-300 focus:border-amber-500 focus:outline-hidden bg-white font-black text-slate-900 text-sm md:text-base shadow-2xs"
             />
 
@@ -206,14 +205,14 @@ export const AvatarSelectScreen: React.FC<AvatarSelectScreenProps> = ({
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
           <span className="text-base font-black text-slate-800">
-            {language === 'ar' ? 'اخْتَرْ شَخْصِيَّتَكَ مِنْ بَيْنِ الْأَصْدِقَاءِ:' : 'Choose from your Lumi friends:'}
+            {t('avatarChooseFriend')}
           </span>
           <span className="text-xs text-slate-500 font-bold">
-            {language === 'ar' ? 'اضْغَطْ عَلَى الصُّورَةِ لِاخْتِيَارِهَا' : 'Tap any picture to select'}
+            {t('avatarTapHint')}
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 md:gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-5">
           {CHILD_AVATARS.map((avatar) => {
             const isSelected = selectedAvatar.id === avatar.id;
 
@@ -228,7 +227,7 @@ export const AvatarSelectScreen: React.FC<AvatarSelectScreenProps> = ({
                 }`}
               >
                 {isSelected && (
-                  <div className="absolute top-3 right-3 bg-emerald-500 text-white p-1 rounded-full shadow-2xs">
+                  <div className="absolute top-3 end-3 bg-emerald-500 text-white p-1 rounded-full shadow-2xs">
                     <Check className="w-4 h-4" />
                   </div>
                 )}
@@ -257,7 +256,7 @@ export const AvatarSelectScreen: React.FC<AvatarSelectScreenProps> = ({
                 </p>
 
                 <div className="w-full pt-2 border-t border-slate-100 flex items-center justify-center text-amber-700 text-xs font-black">
-                  <span>{isSelected ? (language === 'ar' ? '✓ مُخْتَارٌ حَالِيًّا' : '✓ Selected') : (language === 'ar' ? 'اخْتِيَارٌ' : 'Choose')}</span>
+                  <span>{isSelected ? `✓ ${t('avatarSelected')}` : t('avatarChoose')}</span>
                 </div>
               </div>
             );

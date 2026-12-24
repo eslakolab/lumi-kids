@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { learningPathsManager, LearningTrack, AIRecommendation } from '../services/learningPaths';
 import { rewardsService, CertificateData } from '../services/rewards';
+import { useLanguage } from '../context/LanguageContext';
 
 interface ParentDashboardProps {
   onBack: () => void;
@@ -42,6 +43,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({
   spellingScore,
   onOpenCertificate,
 }) => {
+  const { t } = useLanguage();
   const [tracks] = useState<LearningTrack[]>(() => learningPathsManager.getTracks());
   const [activeTrack, setActiveTrack] = useState<LearningTrack>(() => learningPathsManager.getActiveTrack());
 
@@ -65,23 +67,23 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({
   };
 
   return (
-    <div className="space-y-6 text-right pb-12">
+    <div className="space-y-6 w-full text-start pb-12">
       {/* Top Banner */}
       <div className="bg-gradient-to-r from-teal-700 via-emerald-700 to-teal-800 rounded-3xl p-6 text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 bg-white/20 rounded-full text-xs font-black uppercase">
-              Parent Portal
+              {t('parentPortalBadge')}
             </span>
             <span className="text-xs text-teal-100 font-medium">
-              بَوَّابَةُ وَلِيِّ الْأَمْرِ لِمُتَابَعَةِ التَّقَدُّمِ وَالتَّعَلُّمِ التَّكَيُّفِيِّ
+              {t('parentPortalSubtitle')}
             </span>
           </div>
           <h2 className="text-2xl md:text-3xl font-black">
-            تَقْرِيرُ تَقَدُّمِ {childName || 'الطِّفْلِ'}
+            {t('parentReportTitle')} · {childName || '—'}
           </h2>
           <p className="text-xs md:text-sm text-teal-100 mt-1">
-            مُتَابَعَةُ الْوَقْتِ الْمُنْقَضِي، مَسَارَاتِ التَّعَلُّمِ، وَتَوْصِيَاتِ الذَّكَاءِ الِاصْطِنَاعِيِّ التَّكَيُّفِيِّ
+            {t('parentReportDesc')}
           </p>
         </div>
 
@@ -92,7 +94,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({
               className="px-4 py-2.5 bg-gradient-to-r from-amber-400 to-orange-400 text-amber-950 hover:from-amber-300 hover:to-orange-300 rounded-2xl font-black text-xs sm:text-sm shadow-md flex items-center gap-1.5 cursor-pointer transition-all active:scale-95"
             >
               <CreditCard className="w-4 h-4 text-amber-950" />
-              <span>بَاقَاتُ الِاشْتِرَاكِ 💳</span>
+              <span>{t('navPlans')}</span>
             </button>
           )}
           <button
@@ -100,13 +102,13 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({
             className="px-4 py-2.5 bg-white text-teal-900 hover:bg-teal-50 rounded-2xl font-black text-xs sm:text-sm shadow-md flex items-center gap-1.5 cursor-pointer transition-all active:scale-95"
           >
             <Award className="w-4 h-4 text-amber-500" />
-            <span>شَهَادَةُ التَّفَوُّقِ</span>
+            <span>{t('certificateTitle')}</span>
           </button>
           <button
             onClick={onBack}
             className="px-4 py-2.5 bg-black/20 hover:bg-black/30 text-white rounded-2xl font-bold text-xs sm:text-sm cursor-pointer"
           >
-            الرُّجُوعُ
+            {t('backBtn')}
           </button>
         </div>
       </div>
@@ -146,36 +148,36 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({
           <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-2">
             <Clock className="w-5 h-5" />
           </div>
-          <span className="text-xs text-slate-500 font-bold block mb-1">وَقْتُ التَّعَلُّمِ الْيَوْم</span>
-          <span className="text-2xl font-black text-slate-900">١٨ دَقِيقَةً</span>
-          <span className="text-[10px] text-emerald-600 font-bold block mt-1">سَاعَتَانِ وَ ١٥ د هَذَا الْأُسْبُوع</span>
+          <span className="text-xs text-slate-500 font-bold block mb-1">{t('parentTimeToday')}</span>
+          <span className="text-2xl font-black text-slate-900 tabular-nums">18 min</span>
+          <span className="text-[10px] text-emerald-600 font-bold block mt-1 tabular-nums">2h 15m</span>
         </div>
 
         <div className="p-4 bg-white rounded-3xl border-2 border-amber-200 shadow-2xs text-center">
           <div className="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-2">
             <BookOpen className="w-5 h-5" />
           </div>
-          <span className="text-xs text-slate-500 font-bold block mb-1">الْحُرُوفُ الْمُتْقَنَةُ</span>
-          <span className="text-2xl font-black text-amber-950">{completedLettersCount} مِنْ ٢٨</span>
-          <span className="text-[10px] text-amber-600 font-bold block mt-1">بِالْفَتْحِ وَالضَّمِّ وَالسُّكُونِ</span>
+          <span className="text-xs text-slate-500 font-bold block mb-1">{t('parentLettersMastered')}</span>
+          <span className="text-2xl font-black text-amber-950 tabular-nums">{completedLettersCount} / 28</span>
+          <span className="text-[10px] text-amber-600 font-bold block mt-1" dir="rtl">بِالْفَتْحِ وَالضَّمِّ وَالسُّكُونِ</span>
         </div>
 
         <div className="p-4 bg-white rounded-3xl border-2 border-blue-200 shadow-2xs text-center">
           <div className="w-10 h-10 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center mx-auto mb-2">
             <TrendingUp className="w-5 h-5" />
           </div>
-          <span className="text-xs text-slate-500 font-bold block mb-1">دِقَّةُ التَّهْجِئَةِ</span>
-          <span className="text-2xl font-black text-blue-950">{spellingScore * 4}%</span>
-          <span className="text-[10px] text-blue-600 font-bold block mt-1">تَقَدُّمٌ مُسْتَمِرٌّ فِي الْكَلِمَاتِ</span>
+          <span className="text-xs text-slate-500 font-bold block mb-1">{t('parentSpellingAccuracy')}</span>
+          <span className="text-2xl font-black text-blue-950 tabular-nums">{spellingScore * 4}%</span>
+          <span className="text-[10px] text-blue-600 font-bold block mt-1">{t('secSpellingTitle')}</span>
         </div>
 
         <div className="p-4 bg-white rounded-3xl border-2 border-purple-200 shadow-2xs text-center">
           <div className="w-10 h-10 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center mx-auto mb-2">
             <Award className="w-5 h-5" />
           </div>
-          <span className="text-xs text-slate-500 font-bold block mb-1">الْأَوْسِمَةُ الْمُكْتَسَبَةُ</span>
-          <span className="text-2xl font-black text-purple-950">٤ شَارَاتٍ</span>
-          <span className="text-[10px] text-purple-600 font-bold block mt-1">رَصِيدُ النُّجُومِ: {totalStars} ⭐</span>
+          <span className="text-xs text-slate-500 font-bold block mb-1">{t('parentBadgesEarned')}</span>
+          <span className="text-2xl font-black text-purple-950 tabular-nums">4</span>
+          <span className="text-[10px] text-purple-600 font-bold block mt-1 tabular-nums">{t('homeTotalStars')}: {totalStars} ⭐</span>
         </div>
       </div>
 
@@ -223,15 +225,15 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({
 
       {/* Section 2: Multi-Track Curricula Selector */}
       <div className="bg-white rounded-3xl p-6 border-2 border-slate-200 shadow-sm space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Layers className="w-5 h-5 text-teal-600" />
             <h3 className="text-lg font-black text-slate-900">
-              الْمَسَارَاتُ التَّعْلِيمِيَّةُ الْمُتَعَدِّدَةُ (Multi-track Curricula)
+              {t('parentTracksTitle')}
             </h3>
           </div>
           <span className="text-xs text-slate-500 font-bold">
-            اخْتَرْ مَسَارَ طِفْلِكَ الْمُنَاسِبَ لِعُمْرِهِ
+            {t('parentTracksHint')}
           </span>
         </div>
 
@@ -275,7 +277,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({
                   <span className={`px-2.5 py-1 rounded-xl text-xs font-black ${
                     isSelected ? 'bg-teal-600 text-white' : 'bg-white border border-slate-300 text-slate-700'
                   }`}>
-                    {isSelected ? 'الْمَسَارُ النَّشِطُ حَالِيًّا ✓' : 'اخْتِيَارُ هَذَا الْمَسَارِ'}
+                    {isSelected ? `${t('parentActiveTrack')} ✓` : t('parentSelectTrack')}
                   </span>
                 </div>
               </div>
@@ -292,7 +294,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({
             className="text-[11px] text-slate-400 hover:text-slate-600 font-bold flex items-center justify-center gap-1.5 mx-auto cursor-pointer transition-colors"
           >
             <Lock className="w-3 h-3 text-slate-400" />
-            <span>لَوْحَةُ تَحَكُّمِ الْمُشْرِفِ (Admin CMS)</span>
+            <span>{t('parentAdminEntry')}</span>
           </button>
         </div>
       )}

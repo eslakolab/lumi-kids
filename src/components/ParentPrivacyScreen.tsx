@@ -22,7 +22,7 @@ interface ParentPrivacyScreenProps {
 }
 
 export const ParentPrivacyScreen: React.FC<ParentPrivacyScreenProps> = ({ onBack }) => {
-  const { language, direction, t } = useLanguage();
+  const { direction, t } = useLanguage();
   const [resetSuccess, setResetSuccess] = useState(false);
 
   const handleResetData = () => {
@@ -40,7 +40,7 @@ export const ParentPrivacyScreen: React.FC<ParentPrivacyScreenProps> = ({ onBack
   };
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto pb-12 animate-fadeIn">
+    <div className="space-y-6 w-full pb-12">
       {/* Top Navigation Bar */}
       <div className="bg-white rounded-3xl p-4 md:p-5 shadow-2xs border border-amber-200 flex items-center justify-between gap-3">
         <button
@@ -51,12 +51,12 @@ export const ParentPrivacyScreen: React.FC<ParentPrivacyScreenProps> = ({ onBack
           <span>{t('backToHome')}</span>
         </button>
 
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
             <ShieldCheck className="w-5 h-5" />
           </div>
-          <h1 className="text-sm md:text-lg font-black text-slate-900 line-clamp-1">
-            {language === 'ar' ? 'أَمَانُ الطِّفْلِ وَسِيَاسَةُ الْخُصُوصِيَّةِ' : "Child Safety & Privacy Center"}
+          <h1 className="text-sm md:text-lg font-black text-slate-900 truncate">
+            {t('privacyTitle')}
           </h1>
         </div>
 
@@ -80,15 +80,11 @@ export const ParentPrivacyScreen: React.FC<ParentPrivacyScreenProps> = ({ onBack
             </div>
 
             <h2 className="text-xl md:text-2xl font-black text-slate-900">
-              {language === 'ar'
-                ? 'بِيئَةٌ تَعْلِيمِيَّةٌ آمِنَةٌ 100% وَمُصَمَّمَةٌ خِصِّيصًا لِلْأَطْفَالِ'
-                : '100% Safe, Ad-Free Learning Environment Built for Kids'}
+              {t('privacyHeroTitle')}
             </h2>
 
-            <p className="text-xs md:text-sm font-bold text-slate-600 leading-relaxed max-w-2xl">
-              {language === 'ar'
-                ? 'تَمَّ بِنَاءُ تَطْبِيقِ «لُومِي» بِمَعَايِيرَ صَارِمَةٍ لِحِمَايَةِ خُصُوصِيَّةِ الْأَطْفَالِ وَبُطْءِ الإِدْرَاكِ، دُونَ جَمْعِ أَيِّ بَيَانَاتٍ شَخْصِيَّةٍ أَوْ إِعْلَانَاتٍ تِجَارِيَّةٍ مُشَتِّتَةٍ.'
-                : 'Lumi is engineered under strict global children privacy regulations (COPPA & GDPR-K). No personal tracking, zero commercial ads, and offline-first peace of mind.'}
+            <p className="text-xs md:text-sm font-bold text-slate-600 leading-relaxed max-w-3xl">
+              {t('privacyHeroSubtitle')}
             </p>
           </div>
         </div>
@@ -168,12 +164,10 @@ export const ParentPrivacyScreen: React.FC<ParentPrivacyScreenProps> = ({ onBack
         </div>
         <div className="space-y-1 text-center sm:text-start flex-1">
           <h4 className="font-black text-indigo-950 text-sm md:text-base">
-            {language === 'ar' ? 'نَصِيحَةُ صِحَّةِ الْعَيْنَيْنِ وَوَقْتِ الشَّاشَةِ لِلْأُسْرَةِ' : 'Screen Time & Pediatric Eye Health Guidance'}
+            {t('privacyEyeHealthTitle')}
           </h4>
           <p className="text-xs text-indigo-900/80 leading-relaxed">
-            {language === 'ar'
-              ? 'توصي الأكاديمية الأمريكية لطب الأطفال (AAP) بأن تكون جلسات التعلّم التفاعلي للأطفال من عمر 3 إلى 7 سنوات ما بين 20 إلى 30 دقيقة يومياً كحد أقصى، مع أخذ فترات راحة بصرية دورية كل 15 دقيقة.'
-              : 'Pediatric guidelines recommend limiting interactive digital learning sessions for young children (ages 3–7) to 20–30 minutes at a time, taking a natural eye break every 15 minutes.'}
+            {t('privacyEyeHealthDesc')}
           </p>
         </div>
       </div>
@@ -183,19 +177,17 @@ export const ParentPrivacyScreen: React.FC<ParentPrivacyScreenProps> = ({ onBack
         <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
           <Sliders className="w-5 h-5 text-amber-600" />
           <h3 className="font-black text-slate-900 text-base">
-            {language === 'ar' ? 'إِعْدَادَاتُ وَتَحَكُّمُ وَلِيِّ الْأَمْرِ' : 'Parent Controls & Data Management'}
+            {t('privacyParentControlsTitle')}
           </h3>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
           <div>
             <h4 className="font-black text-slate-800 text-xs md:text-sm">
-              {language === 'ar' ? 'إِعَادَةُ تَعْيِينِ الشَّخْصِيَّةِ وَالِاسْمِ الْمَحَلِّيِّ' : 'Reset Child Avatar & Nickname'}
+              {t('privacyResetTitle')}
             </h4>
             <p className="text-[11px] text-slate-500 font-bold mt-0.5">
-              {language === 'ar'
-                ? 'يَمْسَحُ الشَّخْصِيَّةَ الْمُخْتَارَةَ وَيُعِيدُ التَّطْبِيقَ إِلَى الشَّخْصِيَّةِ الِافْتِرَاضِيَّةِ.'
-                : 'Clears custom nickname and restores default avatar profile.'}
+              {t('privacyResetDesc')}
             </p>
           </div>
 
@@ -204,14 +196,14 @@ export const ParentPrivacyScreen: React.FC<ParentPrivacyScreenProps> = ({ onBack
             className="w-full sm:w-auto px-4 py-2 rounded-xl bg-white hover:bg-red-50 text-red-600 border border-red-200 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors shadow-2xs shrink-0"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>{language === 'ar' ? 'إِعَادَةُ التَّعْيِينِ' : 'Reset Profile'}</span>
+            <span>{t('privacyResetBtn')}</span>
           </button>
         </div>
 
         {resetSuccess && (
           <div className="p-3 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded-xl text-center text-xs font-black flex items-center justify-center gap-2">
             <Check className="w-4 h-4 text-emerald-700" />
-            <span>{language === 'ar' ? 'تَمَّتْ إِعَادَةُ التَّعْيِينِ بِنَجَاحٍ!' : 'Profile reset successfully!'}</span>
+            <span>{t('privacyResetDone')}</span>
           </div>
         )}
       </div>
@@ -221,7 +213,7 @@ export const ParentPrivacyScreen: React.FC<ParentPrivacyScreenProps> = ({ onBack
         <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
           <ShieldCheck className="w-5 h-5 text-emerald-600" />
           <h3 className="font-black text-slate-900 text-base">
-            {language === 'ar' ? 'بَيَانُ أَمَانِ الْبَيَانَاتِ فِي Google Play (Data Safety)' : 'Google Play Data Safety & Official URL'}
+            {t('privacyDataSafetyTitle')}
           </h3>
         </div>
 
@@ -229,9 +221,9 @@ export const ParentPrivacyScreen: React.FC<ParentPrivacyScreenProps> = ({ onBack
           <div className="p-3.5 bg-emerald-50 rounded-2xl border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div>
               <p className="font-black text-emerald-950 text-xs">
-                {language === 'ar' ? 'رَابِطُ سِيَاسَةِ الْخُصُوصِيَّةِ الرَّسْمِيُّ (Privacy Policy URL)' : 'Official Privacy Policy URL'}
+                {t('privacyPolicyUrlLabel')}
               </p>
-              <code className="text-[11px] text-emerald-800 font-mono select-all">
+              <code className="text-[11px] text-emerald-800 font-mono select-all break-all">
                 https://lumi-kids-learning-2026.ai.studio/privacy-policy.html
               </code>
             </div>
@@ -241,26 +233,26 @@ export const ParentPrivacyScreen: React.FC<ParentPrivacyScreenProps> = ({ onBack
               rel="noopener noreferrer"
               className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-xs whitespace-nowrap shadow-2xs"
             >
-              {language === 'ar' ? 'فَتْحُ السَّيَاسَةِ كَامِلَةً' : 'View Full Policy'}
+              {t('privacyViewFullPolicy')}
             </a>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 font-bold">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1 font-bold">
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="text-slate-500 text-[11px] block">{language === 'ar' ? 'جمع البيانات من الأطفال' : 'Data Collected from Kids'}</span>
-              <span className="text-slate-900 font-black">{language === 'ar' ? 'صفر (لا يتم جمع أي بيانات)' : 'None (Strict Zero Collection)'}</span>
+              <span className="text-slate-500 text-[11px] block">{t('privacyCollectedLabel')}</span>
+              <span className="text-slate-900 font-black">{t('privacyCollectedValue')}</span>
             </div>
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="text-slate-500 text-[11px] block">{language === 'ar' ? 'مشاركة البيانات مع أطراف ثالثة' : 'Data Shared with 3rd Parties'}</span>
-              <span className="text-slate-900 font-black">{language === 'ar' ? 'لا توجد مشاركة نهائياً' : 'None (No 3rd-party sharing)'}</span>
+              <span className="text-slate-500 text-[11px] block">{t('privacySharedLabel')}</span>
+              <span className="text-slate-900 font-black">{t('privacySharedValue')}</span>
             </div>
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="text-slate-500 text-[11px] block">{language === 'ar' ? 'تشفير البيانات أثناء النقل' : 'Encryption in Transit'}</span>
-              <span className="text-slate-900 font-black">{language === 'ar' ? 'مُشَفَّرٌ بِالْكَامِلِ (HTTPS / TLS 1.3)' : 'Encrypted (HTTPS / TLS 1.3)'}</span>
+              <span className="text-slate-500 text-[11px] block">{t('privacyEncryptedLabel')}</span>
+              <span className="text-slate-900 font-black">{t('privacyEncryptedValue')}</span>
             </div>
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <span className="text-slate-500 text-[11px] block">{language === 'ar' ? 'آلية حذف الحساب والبيانات' : 'Data Deletion Mechanism'}</span>
-              <span className="text-slate-900 font-black">{language === 'ar' ? 'حذف فوري من داخل التطبيق بضغطة زر' : 'Immediate in-app deletion button'}</span>
+              <span className="text-slate-500 text-[11px] block">{t('privacyDeletionLabel')}</span>
+              <span className="text-slate-900 font-black">{t('privacyDeletionValue')}</span>
             </div>
           </div>
         </div>

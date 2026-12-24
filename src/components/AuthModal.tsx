@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import { resolveAssetUrl } from '../utils/assetResolver';
 import {
   X,
@@ -27,6 +28,7 @@ interface AuthModalProps {
 type AuthMode = 'login' | 'register' | 'recover' | 'google' | 'apple';
 
 export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
+  const { t } = useLanguage();
   const {
     user,
     isAuthenticated,
@@ -133,25 +135,26 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
-      <div className="bg-white rounded-3xl max-w-md w-full shadow-2xl border-2 border-amber-200 overflow-hidden text-right animate-fadeIn">
+      <div className="bg-white rounded-3xl max-w-md w-full shadow-2xl border-2 border-amber-200 overflow-hidden text-start">
         {/* Header */}
         <div className="bg-gradient-to-r from-amber-500 to-orange-500 p-5 text-white flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-lg font-black">
-                {isAuthenticated ? 'حِسَابُ الطِّفْلِ وَالْعَائِلَةِ' : 'تَسْجِيلُ الدُّخُولِ وَالْمُزَامَنَةُ'}
+                {isAuthenticated ? t('authTitleLoggedIn') : t('authTitleLoggedOut')}
               </h3>
               <p className="text-xs text-amber-100">
-                حِفْظُ التَّقَدُّمِ وَمُزَامَنَتُهُ بَيْنَ جَمِيعِ الْأَجْهِزَةِ
+                {t('authSubtitle')}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center cursor-pointer transition-colors"
+            aria-label={t('close')}
+            className="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center cursor-pointer transition-colors shrink-0"
           >
             <X className="w-5 h-5 text-white" />
           </button>
@@ -211,15 +214,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
               {/* Progress Summary */}
               <div className="grid grid-cols-2 gap-2 text-center">
                 <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200">
-                  <span className="text-xs text-slate-500 block mb-1">النُّجُومُ الْمُكْتَسَبَة</span>
-                  <div className="flex items-center justify-center gap-1 text-amber-600 font-black text-xl">
+                  <span className="text-xs text-slate-500 block mb-1">{t('authStarsEarned')}</span>
+                  <div className="flex items-center justify-center gap-1 text-amber-600 font-black text-xl tabular-nums">
                     <Star className="w-5 h-5 fill-amber-400" />
                     <span>{progress.starsCount}</span>
                   </div>
                 </div>
                 <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200">
-                  <span className="text-xs text-slate-500 block mb-1">الْحُرُوفُ الْمُتْقَنَة</span>
-                  <div className="flex items-center justify-center gap-1 text-emerald-600 font-black text-xl">
+                  <span className="text-xs text-slate-500 block mb-1">{t('authLettersMastered')}</span>
+                  <div className="flex items-center justify-center gap-1 text-emerald-600 font-black text-xl tabular-nums">
                     <Award className="w-5 h-5" />
                     <span>{progress.completedLetters.length}</span>
                   </div>
@@ -233,7 +236,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                 className="w-full py-3 bg-amber-100 hover:bg-amber-200 text-amber-950 font-black rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98 disabled:opacity-50"
               >
                 <RefreshCw className={`w-4 h-4 text-amber-700 ${isSyncing ? 'animate-spin' : ''}`} />
-                <span>{isSyncing ? 'جَارٍ الْمُزَامَنَةُ...' : 'مُزَامَنَةُ التَّقَدُّمِ الْآنَ مَعَ السَّحَابَة'}</span>
+                <span>{isSyncing ? t('authSyncing') : t('authSyncNow')}</span>
               </button>
 
               <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
@@ -243,7 +246,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   className="flex-1 py-2.5 text-slate-600 hover:bg-slate-100 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <LogOut className="w-4 h-4" />
-                  <span>تَسْجِيلُ الْخُرُوجِ</span>
+                  <span>{t('authSignOut')}</span>
                 </button>
 
                 {/* Google Play Mandatory Account & Data Deletion */}
@@ -252,7 +255,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   className="flex-1 py-2.5 text-rose-600 hover:bg-rose-50 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4 text-rose-500" />
-                  <span>حَذْفُ الْحِسَابِ نِهَائِيًّا</span>
+                  <span>{t('authDeleteAccount')}</span>
                 </button>
               </div>
 
@@ -350,26 +353,26 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                       value={socialEmail}
                       onChange={(e) => setSocialEmail(e.target.value)}
                       placeholder="parent@gmail.com"
-                      className="w-full pl-3 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:border-amber-500"
+                      className="w-full ps-9 pe-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:border-amber-500"
                       required
                     />
-                    <Mail className="w-4 h-4 text-slate-400 absolute right-3 top-3" />
+                    <Mail className="w-4 h-4 text-slate-400 absolute start-3 top-3" />
                   </div>
                 </div>
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 block mb-1">
-                    اسْمُ وَلِيِّ الْأَمْرِ أَوِ الطِّفْلِ:
+                    {t('authNameLabel')}
                   </label>
                   <div className="relative">
                     <input
                       type="text"
                       value={socialName}
                       onChange={(e) => setSocialName(e.target.value)}
-                      placeholder="مَثَلًا: أَبُو أَحْمَد"
-                      className="w-full pl-3 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:border-amber-500"
+                      placeholder={t('authNameLabel')}
+                      className="w-full ps-9 pe-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:border-amber-500"
                     />
-                    <User className="w-4 h-4 text-slate-400 absolute right-3 top-3" />
+                    <User className="w-4 h-4 text-slate-400 absolute start-3 top-3" />
                   </div>
                 </div>
 
@@ -450,26 +453,26 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                       value={socialEmail}
                       onChange={(e) => setSocialEmail(e.target.value)}
                       placeholder="parent@icloud.com"
-                      className="w-full pl-3 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:border-zinc-800"
+                      className="w-full ps-9 pe-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:border-zinc-800"
                       required
                     />
-                    <Mail className="w-4 h-4 text-slate-400 absolute right-3 top-3" />
+                    <Mail className="w-4 h-4 text-slate-400 absolute start-3 top-3" />
                   </div>
                 </div>
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 block mb-1">
-                    الِاسْمُ:
+                    {t('authNameLabel')}
                   </label>
                   <div className="relative">
                     <input
                       type="text"
                       value={socialName}
                       onChange={(e) => setSocialName(e.target.value)}
-                      placeholder="مَثَلًا: أُمُّ سَارَة"
-                      className="w-full pl-3 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:border-zinc-800"
+                      placeholder={t('authNameLabel')}
+                      className="w-full ps-9 pe-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:border-zinc-800"
                     />
-                    <User className="w-4 h-4 text-slate-400 absolute right-3 top-3" />
+                    <User className="w-4 h-4 text-slate-400 absolute start-3 top-3" />
                   </div>
                 </div>
 
@@ -502,7 +505,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                       : 'text-slate-500 hover:text-slate-800'
                   }`}
                 >
-                  تَسْجِيلُ الدُّخُولِ
+                  {t('authLoginTab')}
                 </button>
                 <button
                   type="button"
@@ -516,7 +519,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                       : 'text-slate-500 hover:text-slate-800'
                   }`}
                 >
-                  إِنْشَاءُ حِسَابٍ جَدِيدٍ
+                  {t('authRegisterTab')}
                 </button>
               </div>
 
@@ -552,7 +555,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                       d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
                     />
                   </svg>
-                  <span>مُتَابَعَةٌ بِاسْتِخْدَامِ Google</span>
+                  <span>{t('authContinueGoogle')}</span>
                 </button>
 
                 {/* Apple Sign-in Trigger */}
@@ -570,13 +573,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   <svg className="w-5 h-5 fill-current shrink-0" viewBox="0 0 170 170">
                     <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.69-7.85-12-14.42-6-9.13-10.74-19.38-14.23-30.75-3.48-11.37-5.23-22.18-5.23-32.43 0-15.11 3.91-27.42 11.73-36.93 7.82-9.51 17.5-14.34 29.04-14.5 4.35 0 9.38 1.14 15.11 3.42 5.72 2.28 9.53 3.49 11.42 3.63 1.52-.27 5.48-1.54 11.88-3.81 6.4-2.28 11.73-3.23 16-2.86 12.29.98 22.17 5.48 29.62 13.51-10.76 6.52-16.03 15.54-15.82 27.06.22 9.13 3.69 16.73 10.43 22.82 6.74 6.08 14.67 9.67 23.8 10.76-2.17 6.74-4.89 13.26-8.15 19.57zM119.22 33.37c0-7.39 2.66-14.4 7.99-21.03 5.33-6.63 12.01-11.08 20.05-13.34.65 1.52.98 3.15.98 4.89 0 7.39-2.77 14.4-8.31 21.03-5.54 6.63-12.28 10.98-20.21 13.04-.11-1.52-.5-3.04-.5-4.59z" />
                   </svg>
-                  <span>مُتَابَعَةٌ بِاسْتِخْدَامِ Apple ID</span>
+                  <span>{t('authContinueApple')}</span>
                 </button>
               </div>
 
               <div className="flex items-center my-3">
                 <div className="flex-1 border-t border-slate-200" />
-                <span className="px-3 text-xs text-slate-400 font-bold">أَوْ بِالْبَرِيدِ وَكَلِمَةِ الْمُرُورِ</span>
+                <span className="px-3 text-xs text-slate-400 font-bold">{t('authOrEmail')}</span>
                 <div className="flex-1 border-t border-slate-200" />
               </div>
 
@@ -585,25 +588,25 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                 {mode === 'register' && (
                   <div>
                     <label className="text-xs font-bold text-slate-700 block mb-1">
-                      اسْمُ وَلِيِّ الْأَمْرِ أَوِ الطِّفْلِ:
+                      {t('authNameLabel')}
                     </label>
                     <div className="relative">
                       <input
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="مَثَلًا: أَحْمَد عَبْدُ الله"
-                        className="w-full pl-3 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:border-amber-500"
+                        placeholder={t('authNameLabel')}
+                        className="w-full ps-9 pe-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:border-amber-500"
                         required
                       />
-                      <User className="w-4 h-4 text-slate-400 absolute right-3 top-3" />
+                      <User className="w-4 h-4 text-slate-400 absolute start-3 top-3" />
                     </div>
                   </div>
                 )}
 
                 <div>
                   <label className="text-xs font-bold text-slate-700 block mb-1">
-                    الْبَرِيدُ الْإِلِكْتَرُونِيُّ:
+                    {t('authEmailLabel')}
                   </label>
                   <div className="relative">
                     <input
@@ -611,17 +614,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="parent@example.com"
-                      className="w-full pl-3 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:border-amber-500"
+                      className="w-full ps-9 pe-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:border-amber-500"
                       required
                     />
-                    <Mail className="w-4 h-4 text-slate-400 absolute right-3 top-3" />
+                    <Mail className="w-4 h-4 text-slate-400 absolute start-3 top-3" />
                   </div>
                 </div>
 
                 {mode !== 'recover' && (
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <label className="text-xs font-bold text-slate-700">كَلِمَةُ الْمُرُورِ:</label>
+                      <label className="text-xs font-bold text-slate-700">{t('authPasswordLabel')}</label>
                       {mode === 'login' && (
                         <button
                           type="button"
@@ -631,7 +634,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                           }}
                           className="text-[11px] font-bold text-amber-600 hover:text-amber-700 cursor-pointer"
                         >
-                          نَسِيتَ كَلِمَةَ الْمُرُورِ؟
+                          {t('authForgotPassword')}
                         </button>
                       )}
                     </div>
@@ -641,10 +644,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="••••••••"
-                        className="w-full pl-3 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:border-amber-500"
+                        className="w-full ps-9 pe-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:border-amber-500"
                         required
                       />
-                      <Lock className="w-4 h-4 text-slate-400 absolute right-3 top-3" />
+                      <Lock className="w-4 h-4 text-slate-400 absolute start-3 top-3" />
                     </div>
                   </div>
                 )}
@@ -652,7 +655,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                 {mode === 'register' && (
                   <div>
                     <label className="text-xs font-bold text-slate-700 block mb-1">
-                      تَأْكِيدُ كَلِمَةِ الْمُرُورِ:
+                      {t('authConfirmPasswordLabel')}
                     </label>
                     <div className="relative">
                       <input
@@ -660,10 +663,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder="••••••••"
-                        className="w-full pl-3 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:border-amber-500"
+                        className="w-full ps-9 pe-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold focus:outline-none focus:border-amber-500"
                         required
                       />
-                      <Key className="w-4 h-4 text-slate-400 absolute right-3 top-3" />
+                      <Key className="w-4 h-4 text-slate-400 absolute start-3 top-3" />
                     </div>
                   </div>
                 )}
@@ -674,12 +677,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
                   className="w-full py-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-xl font-black text-sm shadow-xs cursor-pointer active:scale-98 transition-all disabled:opacity-50"
                 >
                   {isLoading
-                    ? 'جَارٍ الْمُعَالَجَةُ...'
+                    ? t('authSyncing')
                     : mode === 'login'
-                    ? 'تَسْجِيلُ الدُّخُولِ'
+                    ? t('authLoginTab')
                     : mode === 'register'
-                    ? 'إِنْشَاءُ الْحِسَابِ وَالْبَدْءُ'
-                    : 'إِرْسَالُ رَابِطِ الِاسْتِعَادَةِ'}
+                    ? t('authRegisterTab')
+                    : t('authForgotPassword')}
                 </button>
               </form>
 

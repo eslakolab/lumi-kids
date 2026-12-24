@@ -37,7 +37,7 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-amber-50 flex items-center justify-center p-4 text-right">
+        <div className="min-h-screen bg-amber-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl border-2 border-amber-300 text-center">
             <div className="w-16 h-16 rounded-3xl bg-amber-100 border border-amber-300 flex items-center justify-center mx-auto mb-4 text-3xl">
               🌟
