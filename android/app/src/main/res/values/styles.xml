@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LumiKids" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#F59E0B</item>
+        <item name="colorPrimaryVariant">#D97706</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:windowBackground">#FFFBEB</item>
+        <item name="android:statusBarColor">#F59E0B</item>
+        <item name="android:navigationBarColor">#FFFBEB</item>
+    </style>
+</resources>

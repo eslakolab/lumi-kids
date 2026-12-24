@@ -5,18 +5,18 @@ plugins {
 
 android {
     namespace 'com.lumitechs.lumi'
-    compileSdk 34
+    compileSdk 35
 
     defaultConfig {
         applicationId "com.lumitechs.lumi"
         minSdk 24
-        targetSdk 34
+        targetSdk 35
         versionCode 4
         versionName "1.0.2"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
-        // AdMob App ID loaded from environment variable (empty by default if unconfigured)
+        // AdMob App ID loaded from environment variable (must be set for production release)
         manifestPlaceholders = [
             admobAppId: System.getenv("ADMOB_APP_ID") ?: System.getenv("VITE_ADMOB_APP_ID_ANDROID") ?: ""
         ]
@@ -24,7 +24,7 @@ android {
 
     signingConfigs {
         release {
-            storeFile file(System.getenv("RELEASE_STORE_FILE") ?: "release-key.jks")
+            storeFile file(System.getenv("RELEASE_STORE_FILE") ?: "../../lumi-upload.keystore")
             storePassword System.getenv("RELEASE_STORE_PASSWORD") ?: ""
             keyAlias System.getenv("RELEASE_KEY_ALIAS") ?: ""
             keyPassword System.getenv("RELEASE_KEY_PASSWORD") ?: ""
@@ -45,6 +45,18 @@ android {
         }
     }
 
+    bundle {
+        language {
+            enableSplit = true
+        }
+        density {
+            enableSplit = true
+        }
+        abi {
+            enableSplit = true
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
@@ -52,11 +64,11 @@ android {
 }
 
 dependencies {
-    implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'com.google.android.material:material:1.11.0'
-    implementation 'com.android.billingclient:billing:6.1.0'
-    implementation 'com.google.android.gms:play-services-ads:23.0.0'
-    implementation platform('com.google.firebase:firebase-bom:32.8.0')
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'com.android.billingclient:billing:7.1.1'
+    implementation 'com.google.android.gms:play-services-ads:23.6.0'
+    implementation platform('com.google.firebase:firebase-bom:33.7.0')
     implementation 'com.google.firebase:firebase-auth'
     implementation 'com.google.firebase:firebase-firestore'
     implementation 'com.google.firebase:firebase-analytics'
